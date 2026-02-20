@@ -1,104 +1,158 @@
-import { MongoClient } from 'mongodb'
-import { v4 as uuidv4 } from 'uuid'
-import { NextResponse } from 'next/server'
+import { NextResponse } from 'next/server';
+import { getDatabase } from '@/lib/mongodb';
+import { v4 as uuidv4 } from 'uuid';
 
-// MongoDB connection
-let client
-let db
-
-async function connectToMongo() {
-  if (!client) {
-    client = new MongoClient(process.env.MONGO_URL)
-    await client.connect()
-    db = client.db(process.env.DB_NAME)
-  }
-  return db
-}
-
-// Helper function to handle CORS
-function handleCORS(response) {
-  response.headers.set('Access-Control-Allow-Origin', process.env.CORS_ORIGINS || '*')
-  response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
-  response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-  response.headers.set('Access-Control-Allow-Credentials', 'true')
-  return response
-}
+// CORS headers
+const corsHeaders = {
+  'Access-Control-Allow-Origin': process.env.CORS_ORIGINS || '*',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+};
 
 // OPTIONS handler for CORS
 export async function OPTIONS() {
-  return handleCORS(new NextResponse(null, { status: 200 }))
+  return NextResponse.json({}, { headers: corsHeaders });
 }
 
-// Route handler function
-async function handleRoute(request, { params }) {
-  const { path = [] } = params
-  const route = `/${path.join('/')}`
-  const method = request.method
+// GET handler
+export async function GET(request) {
+  const { pathname } = new URL(request.url);
+  const path = pathname.replace('/api', '') || '/';
 
   try {
-    const db = await connectToMongo()
-
-    // Root endpoint - GET /api/root (since /api/ is not accessible with catch-all)
-    if (route === '/root' && method === 'GET') {
-      return handleCORS(NextResponse.json({ message: "Hello World" }))
-    }
-    // Root endpoint - GET /api/root (since /api/ is not accessible with catch-all)
-    if (route === '/' && method === 'GET') {
-      return handleCORS(NextResponse.json({ message: "Hello World" }))
+    // Root endpoint
+    if (path === '/' || path === '') {
+      return NextResponse.json(
+        { message: 'Travel Campaign API is running', version: '1.0.0' },
+        { headers: corsHeaders }
+      );
     }
 
-    // Status endpoints - POST /api/status
-    if (route === '/status' && method === 'POST') {
-      const body = await request.json()
-      
-      if (!body.client_name) {
-        return handleCORS(NextResponse.json(
-          { error: "client_name is required" }, 
-          { status: 400 }
-        ))
-      }
-
-      const statusObj = {
-        id: uuidv4(),
-        client_name: body.client_name,
-        timestamp: new Date()
-      }
-
-      await db.collection('status_checks').insertOne(statusObj)
-      return handleCORS(NextResponse.json(statusObj))
-    }
-
-    // Status endpoints - GET /api/status
-    if (route === '/status' && method === 'GET') {
-      const statusChecks = await db.collection('status_checks')
+    // Get all leads (admin endpoint)
+    if (path === '/leads') {
+      const db = await getDatabase();
+      const leads = await db.collection('leads')
         .find({})
-        .limit(1000)
-        .toArray()
-
-      // Remove MongoDB's _id field from response
-      const cleanedStatusChecks = statusChecks.map(({ _id, ...rest }) => rest)
+        .sort({ createdAt: -1 })
+        .toArray();
       
-      return handleCORS(NextResponse.json(cleanedStatusChecks))
+      return NextResponse.json(
+        { success: true, count: leads.length, leads },
+        { headers: corsHeaders }
+      );
     }
 
-    // Route not found
-    return handleCORS(NextResponse.json(
-      { error: `Route ${route} not found` }, 
-      { status: 404 }
-    ))
-
+    return NextResponse.json(
+      { error: 'Endpoint not found' },
+      { status: 404, headers: corsHeaders }
+    );
   } catch (error) {
-    console.error('API Error:', error)
-    return handleCORS(NextResponse.json(
-      { error: "Internal server error" }, 
-      { status: 500 }
-    ))
+    console.error('GET Error:', error);
+    return NextResponse.json(
+      { error: 'Internal server error', details: error.message },
+      { status: 500, headers: corsHeaders }
+    );
   }
 }
 
-// Export all HTTP methods
-export const GET = handleRoute
-export const POST = handleRoute
-export const PUT = handleRoute
-export const DELETE = handleRoute
-export const PATCH = handleRoute
+// POST handler
+export async function POST(request) {
+  const { pathname } = new URL(request.url);
+  const path = pathname.replace('/api', '') || '/';
+
+  try {
+    // Create lead endpoint
+    if (path === '/leads') {
+      const body = await request.json();
+      
+      // Validate required fields
+      const requiredFields = ['fullName', 'email', 'phone', 'fromAirport', 'toAirport', 'departureDate', 'airline', 'price'];
+      const missingFields = requiredFields.filter(field => !body[field]);
+      
+      if (missingFields.length > 0) {
+        return NextResponse.json(
+          { error: `Missing required fields: ${missingFields.join(', ')}` },
+          { status: 400, headers: corsHeaders }
+        );
+      }
+      
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(body.email)) {
+        return NextResponse.json(
+          { error: 'Invalid email format' },
+          { status: 400, headers: corsHeaders }
+        );
+      }
+      
+      // Phone validation
+      const phoneDigits = body.phone.replace(/[^0-9]/g, '');
+      if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+        return NextResponse.json(
+          { error: 'Invalid phone number. Must be 10-15 digits.' },
+          { status: 400, headers: corsHeaders }
+        );
+      }
+      
+      // Create lead document
+      const lead = {
+        id: uuidv4(),
+        fullName: body.fullName,
+        email: body.email.toLowerCase(),
+        phone: body.phone,
+        fromAirport: body.fromAirport,
+        toAirport: body.toAirport,
+        departureDate: body.departureDate,
+        returnDate: body.returnDate || null,
+        airline: body.airline,
+        price: parseFloat(body.price),
+        createdAt: new Date(),
+        status: 'new'
+      };
+      
+      // Insert into MongoDB
+      const db = await getDatabase();
+      const result = await db.collection('leads').insertOne(lead);
+      
+      if (result.acknowledged) {
+        return NextResponse.json(
+          { 
+            success: true, 
+            message: 'Lead submitted successfully',
+            leadId: lead.id
+          },
+          { status: 201, headers: corsHeaders }
+        );
+      } else {
+        throw new Error('Failed to insert lead into database');
+      }
+    }
+
+    return NextResponse.json(
+      { error: 'Endpoint not found' },
+      { status: 404, headers: corsHeaders }
+    );
+  } catch (error) {
+    console.error('POST Error:', error);
+    return NextResponse.json(
+      { error: 'Internal server error', details: error.message },
+      { status: 500, headers: corsHeaders }
+    );
+  }
+}
+
+// PUT handler
+export async function PUT(request) {
+  return NextResponse.json(
+    { error: 'Method not implemented' },
+    { status: 501, headers: corsHeaders }
+  );
+}
+
+// DELETE handler
+export async function DELETE(request) {
+  return NextResponse.json(
+    { error: 'Method not implemented' },
+    { status: 501, headers: corsHeaders }
+  );
+}
