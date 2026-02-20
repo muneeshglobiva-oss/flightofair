@@ -7,32 +7,28 @@ import { Card, CardContent } from '@/components/ui/card';
 export default function CallModal({ isOpen, onClose, flight }) {
   const callReasons = [
     {
-      icon: <Phone className="w-8 h-8" />,
+      icon: <Phone className="w-6 h-6" />,
       title: 'New Booking',
       description: 'Get the best fares and exclusive deals',
-      gradient: 'from-blue-500 to-cyan-600',
-      bgGradient: 'from-blue-50 to-cyan-50'
+      gradient: 'from-blue-500 to-cyan-600'
     },
     {
-      icon: <Edit className="w-8 h-8" />,
+      icon: <Edit className="w-6 h-6" />,
       title: 'Changes',
       description: 'Modify your existing reservation',
-      gradient: 'from-purple-500 to-pink-600',
-      bgGradient: 'from-purple-50 to-pink-50'
+      gradient: 'from-purple-500 to-pink-600'
     },
     {
-      icon: <XCircle className="w-8 h-8" />,
+      icon: <XCircle className="w-6 h-6" />,
       title: 'Cancellations',
       description: 'Cancel or request refund',
-      gradient: 'from-orange-500 to-red-600',
-      bgGradient: 'from-orange-50 to-red-50'
+      gradient: 'from-orange-500 to-red-600'
     },
     {
-      icon: <Headphones className="w-8 h-8" />,
+      icon: <Headphones className="w-6 h-6" />,
       title: '24/7 Assistance',
       description: 'Get help anytime, anywhere',
-      gradient: 'from-green-500 to-teal-600',
-      bgGradient: 'from-green-50 to-teal-50'
+      gradient: 'from-green-500 to-teal-600'
     }
   ];
 
