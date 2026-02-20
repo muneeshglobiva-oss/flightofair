@@ -1,10 +1,7 @@
-'use client';
-
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SearchWidget from '@/components/SearchWidget';
 import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Zap, TrendingDown, Bell, Phone } from 'lucide-react';
 
 export const metadata = {
