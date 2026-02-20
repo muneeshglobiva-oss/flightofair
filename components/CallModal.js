@@ -38,17 +38,17 @@ export default function CallModal({ isOpen, onClose, flight }) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-3xl p-0 overflow-hidden border-4 border-cyan-400">
+      <DialogContent className="sm:max-w-2xl p-0 overflow-hidden border-2 border-cyan-300">
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 z-50 rounded-full bg-white/90 p-2 hover:bg-white transition-all shadow-lg"
+          className="absolute right-3 top-3 z-50 rounded-full bg-white/90 p-2 hover:bg-white transition-colors shadow-lg"
         >
-          <X className="h-5 w-5 text-gray-600" />
+          <X className="h-4 w-4 text-gray-600" />
         </button>
 
         {/* Header with professional image */}
-        <div className="relative h-48 bg-gradient-to-r from-cyan-600 via-blue-600 to-purple-600 overflow-hidden">
+        <div className="relative h-32 bg-gradient-to-r from-cyan-600 via-blue-600 to-purple-600 overflow-hidden">
           <div 
             className="absolute inset-0 bg-cover bg-center opacity-30"
             style={{
@@ -57,9 +57,9 @@ export default function CallModal({ isOpen, onClose, flight }) {
           ></div>
           <div className="relative z-10 h-full flex items-center justify-center text-white">
             <div className="text-center">
-              <Phone className="w-16 h-16 mx-auto mb-4 animate-bounce" />
-              <h2 className="text-4xl font-bold mb-2">Call Our Travel Experts</h2>
-              <p className="text-xl">Available 24/7 for Your Convenience</p>
+              <Phone className="w-12 h-12 mx-auto mb-2" />
+              <h2 className="text-2xl font-bold mb-1">Call Our Travel Experts</h2>
+              <p className="text-sm">Available 24/7 for Your Convenience</p>
             </div>
           </div>
         </div>
