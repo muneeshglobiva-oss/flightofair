@@ -77,7 +77,7 @@ export default function Footer() {
         <div className="border-t border-gray-700 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-400 text-sm">
-              &copy; 2025 FLIGHTOFAIR.com - All rights reserved.
+              &copy; 2026 FLIGHTOFAIR.com - All rights reserved.
             </p>
             <div className="flex gap-6 text-sm text-gray-400">
               <a href="/privacy-policy" className="hover:text-cyan-300 transition-colors">Privacy Policy</a>
