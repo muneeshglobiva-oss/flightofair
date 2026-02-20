@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Header from '@/components/Header';
 import FlightCard from '@/components/FlightCard';
-import CTAModal from '@/components/CTAModal';
+import CallModal from '@/components/CallModal';
 import Footer from '@/components/Footer';
 import { generateFlightResults, airports } from '@/lib/flightData';
 import { ArrowLeft, Plane, Filter } from 'lucide-react';
@@ -133,7 +133,7 @@ function SearchResultsContent() {
       </div>
 
       {selectedFlight && (
-        <CTAModal 
+        <CallModal 
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
           flight={selectedFlight}

@@ -9,10 +9,12 @@ import PopularRoutes from '@/components/PopularRoutes';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import Testimonials from '@/components/Testimonials';
 import Footer from '@/components/Footer';
+import WelcomeModal from '@/components/WelcomeModal';
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
+      <WelcomeModal />
       <Header />
       <Hero />
       <CallBanner />
