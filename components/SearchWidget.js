@@ -49,16 +49,16 @@ export default function SearchWidget() {
   };
 
   return (
-    <Card className="p-6 bg-white shadow-2xl">
+    <Card className="p-8 bg-white/95 backdrop-blur-sm shadow-2xl rounded-2xl border-0">
       <form onSubmit={handleSearch}>
         {/* Trip Type Selector */}
         <div className="flex gap-4 mb-6">
           <button
             type="button"
             onClick={() => setTripType('roundtrip')}
-            className={`px-6 py-2 rounded-full font-semibold transition-colors ${
+            className={`px-8 py-3 rounded-full font-bold transition-all text-base ${
               tripType === 'roundtrip'
-                ? 'bg-blue-600 text-white'
+                ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg scale-105'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
@@ -67,9 +67,9 @@ export default function SearchWidget() {
           <button
             type="button"
             onClick={() => setTripType('oneway')}
-            className={`px-6 py-2 rounded-full font-semibold transition-colors ${
+            className={`px-8 py-3 rounded-full font-bold transition-all text-base ${
               tripType === 'oneway'
-                ? 'bg-blue-600 text-white'
+                ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg scale-105'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
@@ -81,15 +81,15 @@ export default function SearchWidget() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
           {/* From */}
           <div>
-            <Label htmlFor="from" className="text-sm font-semibold mb-2 block">
-              <Plane className="inline w-4 h-4 mr-1" />
+            <Label htmlFor="from" className="text-sm font-semibold mb-2 block text-gray-700">
+              <Plane className="inline w-4 h-4 mr-1 text-cyan-600" />
               From
             </Label>
             <Select
               value={searchData.from}
               onValueChange={(value) => setSearchData({ ...searchData, from: value })}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full h-12 border-2 border-gray-200 hover:border-cyan-400 transition-colors">
                 <SelectValue placeholder="Select airport" />
               </SelectTrigger>
               <SelectContent>
@@ -104,15 +104,15 @@ export default function SearchWidget() {
 
           {/* To */}
           <div>
-            <Label htmlFor="to" className="text-sm font-semibold mb-2 block">
-              <Plane className="inline w-4 h-4 mr-1" />
+            <Label htmlFor="to" className="text-sm font-semibold mb-2 block text-gray-700">
+              <Plane className="inline w-4 h-4 mr-1 text-purple-600" />
               To
             </Label>
             <Select
               value={searchData.to}
               onValueChange={(value) => setSearchData({ ...searchData, to: value })}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full h-12 border-2 border-gray-200 hover:border-purple-400 transition-colors">
                 <SelectValue placeholder="Select airport" />
               </SelectTrigger>
               <SelectContent>
@@ -127,8 +127,8 @@ export default function SearchWidget() {
 
           {/* Depart Date */}
           <div>
-            <Label htmlFor="departDate" className="text-sm font-semibold mb-2 block">
-              <Calendar className="inline w-4 h-4 mr-1" />
+            <Label htmlFor="departDate" className="text-sm font-semibold mb-2 block text-gray-700">
+              <Calendar className="inline w-4 h-4 mr-1 text-cyan-600" />
               Depart
             </Label>
             <Input
@@ -137,14 +137,14 @@ export default function SearchWidget() {
               value={searchData.departDate}
               min={new Date().toISOString().split('T')[0]}
               onChange={(e) => setSearchData({ ...searchData, departDate: e.target.value })}
-              className="w-full"
+              className="w-full h-12 border-2 border-gray-200 hover:border-cyan-400 transition-colors"
             />
           </div>
 
           {/* Return Date */}
           <div>
-            <Label htmlFor="returnDate" className="text-sm font-semibold mb-2 block">
-              <Calendar className="inline w-4 h-4 mr-1" />
+            <Label htmlFor="returnDate" className="text-sm font-semibold mb-2 block text-gray-700">
+              <Calendar className="inline w-4 h-4 mr-1 text-purple-600" />
               Return
             </Label>
             <Input
@@ -153,7 +153,7 @@ export default function SearchWidget() {
               value={searchData.returnDate}
               min={searchData.departDate || new Date().toISOString().split('T')[0]}
               onChange={(e) => setSearchData({ ...searchData, returnDate: e.target.value })}
-              className="w-full"
+              className="w-full h-12 border-2 border-gray-200 hover:border-purple-400 transition-colors"
               disabled={tripType === 'oneway'}
             />
           </div>
@@ -162,15 +162,15 @@ export default function SearchWidget() {
         {/* Travelers & Class */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div>
-            <Label htmlFor="travelers" className="text-sm font-semibold mb-2 block">
-              <Users className="inline w-4 h-4 mr-1" />
+            <Label htmlFor="travelers" className="text-sm font-semibold mb-2 block text-gray-700">
+              <Users className="inline w-4 h-4 mr-1 text-cyan-600" />
               Travelers
             </Label>
             <Select
               value={searchData.travelers}
               onValueChange={(value) => setSearchData({ ...searchData, travelers: value })}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full h-12 border-2 border-gray-200 hover:border-cyan-400 transition-colors">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -184,14 +184,14 @@ export default function SearchWidget() {
           </div>
 
           <div>
-            <Label htmlFor="cabinClass" className="text-sm font-semibold mb-2 block">
+            <Label htmlFor="cabinClass" className="text-sm font-semibold mb-2 block text-gray-700">
               Cabin Class
             </Label>
             <Select
               value={searchData.cabinClass}
               onValueChange={(value) => setSearchData({ ...searchData, cabinClass: value })}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full h-12 border-2 border-gray-200 hover:border-purple-400 transition-colors">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -204,7 +204,10 @@ export default function SearchWidget() {
           </div>
 
           <div className="flex items-end">
-            <Button type="submit" className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-6">
+            <Button 
+              type="submit" 
+              className="w-full h-12 bg-gradient-to-r from-orange-500 to-pink-600 hover:from-orange-600 hover:to-pink-700 text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all"
+            >
               Search Flights
             </Button>
           </div>
