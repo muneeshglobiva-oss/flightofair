@@ -4,11 +4,12 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import Header from '@/components/Header';
 import FlightCard from '@/components/FlightCard';
 import CTAModal from '@/components/CTAModal';
 import Footer from '@/components/Footer';
 import { generateFlightResults, airports } from '@/lib/flightData';
-import { ArrowLeft, Plane } from 'lucide-react';
+import { ArrowLeft, Plane, Filter } from 'lucide-react';
 
 function SearchResultsContent() {
   const searchParams = useSearchParams();
@@ -27,7 +28,6 @@ function SearchResultsContent() {
   });
 
   useEffect(() => {
-    // Get search parameters
     const from = searchParams.get('from');
     const to = searchParams.get('to');
     const departDate = searchParams.get('departDate');
@@ -38,7 +38,6 @@ function SearchResultsContent() {
     
     setSearchInfo({ from, to, departDate, returnDate, travelers, cabinClass, tripType });
     
-    // Generate flight results
     if (from && to && departDate) {
       const results = generateFlightResults(from, to, departDate, returnDate);
       setFlights(results);
@@ -56,34 +55,36 @@ function SearchResultsContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
+      <Header />
+      
       {/* Header */}
-      <div className="bg-blue-600 text-white py-6 shadow-lg">
+      <div className="bg-gradient-to-r from-cyan-600 via-blue-600 to-purple-600 text-white py-8 shadow-xl">
         <div className="container mx-auto px-4">
           <Button 
             variant="ghost" 
-            className="text-white hover:bg-blue-700 mb-4"
+            className="text-white hover:bg-white/20 mb-4 backdrop-blur-sm"
             onClick={() => router.push('/')}
           >
             <ArrowLeft className="mr-2" /> Back to Home
           </Button>
           
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h1 className="text-3xl font-bold mb-2">Available Flights</h1>
-              <div className="flex items-center gap-4 text-lg">
-                <span>{getAirportName(searchInfo.from)}</span>
-                <Plane className="w-5 h-5" />
-                <span>{getAirportName(searchInfo.to)}</span>
+              <h1 className="text-4xl font-bold mb-3">Available Flights</h1>
+              <div className="flex items-center gap-4 text-lg flex-wrap">
+                <span className="font-semibold">{getAirportName(searchInfo.from)}</span>
+                <Plane className="w-6 h-6" />
+                <span className="font-semibold">{getAirportName(searchInfo.to)}</span>
               </div>
             </div>
-            <div className="text-right">
-              <p className="text-sm opacity-90">Departure: {searchInfo.departDate}</p>
+            <div className="text-right bg-white/10 backdrop-blur-sm p-4 rounded-lg">
+              <p className="text-sm opacity-90">Departure: <span className="font-bold">{searchInfo.departDate}</span></p>
               {searchInfo.returnDate && (
-                <p className="text-sm opacity-90">Return: {searchInfo.returnDate}</p>
+                <p className="text-sm opacity-90">Return: <span className="font-bold">{searchInfo.returnDate}</span></p>
               )}
               <p className="text-sm opacity-90">
-                {searchInfo.travelers} {parseInt(searchInfo.travelers) === 1 ? 'Traveler' : 'Travelers'} • {searchInfo.cabinClass}
+                <span className="font-bold">{searchInfo.travelers}</span> {parseInt(searchInfo.travelers) === 1 ? 'Traveler' : 'Travelers'} • {searchInfo.cabinClass}
               </p>
             </div>
           </div>
@@ -92,10 +93,20 @@ function SearchResultsContent() {
 
       {/* Results */}
       <div className="container mx-auto px-4 py-8">
-        <Card className="p-6 mb-6 bg-white">
-          <p className="text-lg">
-            <span className="font-bold">{flights.length} flights found</span> for your search
-          </p>
+        <Card className="p-6 mb-6 bg-white shadow-lg border-2 border-cyan-100">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <div>
+              <p className="text-lg">
+                <span className="font-bold text-2xl text-cyan-600">{flights.length} flights found</span>
+                <span className="text-gray-600 ml-2">for your search</span>
+              </p>
+              <p className="text-sm text-gray-500 mt-1">Sorted by: Best Price</p>
+            </div>
+            <Button variant="outline" className="border-2 border-cyan-500 text-cyan-700 hover:bg-cyan-50">
+              <Filter className="w-4 h-4 mr-2" />
+              Filter Results
+            </Button>
+          </div>
         </Card>
 
         <div className="space-y-4">
@@ -109,10 +120,10 @@ function SearchResultsContent() {
         </div>
 
         {flights.length === 0 && (
-          <Card className="p-12 text-center">
-            <p className="text-xl text-gray-500">No flights found for your search criteria.</p>
+          <Card className="p-12 text-center bg-white shadow-xl">
+            <p className="text-xl text-gray-500 mb-4">No flights found for your search criteria.</p>
             <Button 
-              className="mt-4 bg-blue-600 hover:bg-blue-700"
+              className="mt-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold px-8 py-6 rounded-full"
               onClick={() => router.push('/')}
             >
               Try a New Search
@@ -121,7 +132,6 @@ function SearchResultsContent() {
         )}
       </div>
 
-      {/* CTA Modal */}
       {selectedFlight && (
         <CTAModal 
           isOpen={isModalOpen}
@@ -138,10 +148,10 @@ function SearchResultsContent() {
 export default function SearchResults() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-lg text-gray-600">Loading flights...</p>
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cyan-500 to-purple-600">
+        <div className="text-center text-white">
+          <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-white mx-auto mb-4"></div>
+          <p className="text-2xl font-bold">Searching for best flight deals...</p>
         </div>
       </div>
     }>
