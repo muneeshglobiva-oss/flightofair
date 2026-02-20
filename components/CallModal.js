@@ -120,29 +120,29 @@ export default function CallModal({ isOpen, onClose, flight }) {
           </div>
 
           {/* Main CTA */}
-          <div className="bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 rounded-2xl p-6 text-white text-center mb-4">
-            <p className="text-lg font-semibold mb-4">Ready to Book or Need Assistance?</p>
+          <div className="bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 rounded-xl p-4 text-white text-center mb-3">
+            <p className="text-base font-semibold mb-3">Ready to Book or Need Assistance?</p>
             <a href="tel:+18667546094" className="block">
-              <button className="w-full bg-white text-orange-600 hover:bg-gray-100 font-bold py-4 px-8 rounded-full text-2xl transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center gap-3">
-                <Phone className="w-7 h-7" />
+              <button className="w-full bg-white text-orange-600 hover:bg-gray-100 font-bold py-3 px-6 rounded-full text-xl transition-colors shadow-lg flex items-center justify-center gap-2">
+                <Phone className="w-5 h-5" />
                 +1-866-754-6094
               </button>
             </a>
-            <p className="text-sm mt-3 opacity-90">Tap to call now • Available 24/7</p>
+            <p className="text-xs mt-2 opacity-90">Tap to call now • Available 24/7</p>
           </div>
 
           {/* Trust Indicators */}
-          <div className="grid grid-cols-3 gap-4 text-center">
-            <div>
-              <p className="text-2xl font-bold text-cyan-600">24/7</p>
+          <div className="grid grid-cols-3 gap-3 text-center">
+            <div className="bg-gray-50 rounded-lg py-2">
+              <p className="text-xl font-bold text-cyan-600">24/7</p>
               <p className="text-xs text-gray-600">Support</p>
             </div>
-            <div>
-              <p className="text-2xl font-bold text-purple-600">60%</p>
+            <div className="bg-gray-50 rounded-lg py-2">
+              <p className="text-xl font-bold text-purple-600">60%</p>
               <p className="text-xs text-gray-600">Max Savings</p>
             </div>
-            <div>
-              <p className="text-2xl font-bold text-orange-600">10K+</p>
+            <div className="bg-gray-50 rounded-lg py-2">
+              <p className="text-xl font-bold text-orange-600">10K+</p>
               <p className="text-xs text-gray-600">Happy Customers</p>
             </div>
           </div>
