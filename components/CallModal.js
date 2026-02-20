@@ -66,51 +66,50 @@ export default function CallModal({ isOpen, onClose, flight }) {
 
         {/* Flight Details (if provided) */}
         {flight && (
-          <div className="bg-gradient-to-r from-blue-50 to-cyan-50 p-4 border-b-2 border-cyan-200">
+          <div className="bg-gradient-to-r from-blue-50 to-cyan-50 p-3 border-b border-cyan-200">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Selected Flight</p>
-                <p className="text-lg font-bold text-gray-800">
+                <p className="text-xs text-gray-600">Selected Flight</p>
+                <p className="text-base font-bold text-gray-800">
                   {flight.from} → {flight.to}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-sm text-gray-600">Starting from</p>
-                <p className="text-2xl font-bold text-orange-600">${flight.price}</p>
+                <p className="text-xs text-gray-600">Starting from</p>
+                <p className="text-xl font-bold text-orange-600">${flight.price}</p>
               </div>
             </div>
           </div>
         )}
 
         {/* Main Content */}
-        <div className="p-6 bg-white">
-          <div className="text-center mb-6">
-            <h3 className="text-2xl font-bold text-gray-800 mb-2">
+        <div className="p-5 bg-white">
+          <div className="text-center mb-4">
+            <h3 className="text-xl font-bold text-gray-800 mb-1">
               How Can We Help You Today?
             </h3>
-            <p className="text-gray-600">
+            <p className="text-sm text-gray-600">
               Select the service you need and speak with our experts
             </p>
           </div>
 
           {/* Service Options Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="grid grid-cols-2 gap-3 mb-4">
             {callReasons.map((reason, index) => (
               <Card 
                 key={index} 
-                className={`hover:shadow-xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-cyan-300 overflow-hidden group`}
+                className="hover:shadow-lg transition-shadow duration-300 border border-gray-200"
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${reason.bgGradient} opacity-0 group-hover:opacity-100 transition-opacity`}></div>
-                <CardContent className="p-6 relative z-10">
-                  <div className="flex items-start gap-4">
-                    <div className={`bg-gradient-to-br ${reason.gradient} p-3 rounded-xl text-white`}>
+                <CardContent className="p-4">
+                  <div className="flex flex-col items-center text-center gap-2">
+                    <div className={`bg-gradient-to-br ${reason.gradient} p-2.5 rounded-lg text-white`}>
                       {reason.icon}
                     </div>
-                    <div className="flex-1">
-                      <h4 className="text-lg font-bold text-gray-800 mb-1">
+                    <div>
+                      <h4 className="text-sm font-bold text-gray-800 mb-1">
                         {reason.title}
                       </h4>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-xs text-gray-600">
                         {reason.description}
                       </p>
                     </div>
